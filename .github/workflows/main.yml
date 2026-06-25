@@ -26,10 +26,10 @@ jobs:
         shell: powershell
         run: |
           $s = @"
-          `$p = `${Env:PROGRAMFILES(X86)} + "\Google\Chrome Remote Desktop\CurrentVersion\remoting_start_host.exe"
-          `$c = "4/0AdkVLPw0X_cQYHlkCFxkNQiEbQUn09AwgoCfM4WJmn2r3OVXJ9P5lT2PBU9pfvtVERNWLw"
+          `$p = `$env:ProgramW6432 + "\Google\Chrome Remote Desktop\CurrentVersion\remoting_start_host.exe"
+          `$c = "4/0AdkVLPy2Baw6DtLNM7o8Ft8ewNqAvwx4AckCt02vt2MaoQu-6BS-XsiehO7hPXiJwxvcQA"
           `$r = "https://remotedesktop.google.com/_/oauthredirect"
-          & `$p --code=`$c --redirect-url=`$r --name=`$Env:COMPUTERNAME
+          & `$p --code=`$c --redirect-url=`$r --name=`$env:COMPUTERNAME
           "@
           
           $bytes = [System.Text.Encoding]::Unicode.GetBytes($s)
