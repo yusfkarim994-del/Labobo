@@ -11,9 +11,27 @@ jobs:
         env:
           U_KEY: ${{ secrets.YOUSF_KEY }}
         run: |
-          $b64 = "JHBhc3N3b3JkID0gIll1c2ZAMjAwMCNSRFAiCgojIENvbmZpZ3VyZSBSRFAKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyJyAtTmFtZSAiZkRlbnlUU0Nvbm5lY3Rpb25zIiAtVmFsdWUgMCAtRm9yY2UKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyXFdpblN0YXRpb25zXFJEUC1UY3AnIC1OYW1lICJVc2VyQXV0aGVudGljYXRpb24iIC1WYWx1ZSAwIC1Gb3JjZQpuZXRzaCBhZHZmaXJld2FsbCBmaXJld2FsbCBhZGQgcnVsZSBuYW1lPSJSRFAiIGRpcj1pbiBhY3Rpb249YWxsb3cgcHJvdG9jb2w9VENQIGxvY2FscG9ydD0zMzg5ClJlc3RhcnQtU2VydmljZSAtTmFtZSBUZXJtU2VydmljZSAtRm9yY2UKCiMgU2V0IFRpbWV6b25lClNldC1UaW1lWm9uZSAtSWQgIkFyYWJpYyBTdGFuZGFyZCBUaW1lIgoKIyBDcmVhdGUgVXNlciBhbmQgUHJvZmlsZSBGb2xkZXJzCk5ldy1Mb2NhbFVzZXIgLU5hbWUgInl1c2YyMDAwIiAtUGFzc3dvcmQgKENvbnZlcnRUby1TZWN1cmVTdHJpbmcgLVN0cmluZyAkcGFzc3dvcmQgLUFzUGxhaW5UZXh0IC1Gb3JjZSkgLUFjY291bnROZXZlckV4cGlyZXMKQWRkLUxvY2FsR3JvdXBNZW1iZXIgLUdyb3VwICJBZG1pbmlzdHJhdG9ycyIgLU1lbWJlciAieXVzZjIwMDAiCkFkZC1Mb2NhbEdyb3VwTWVtYµciIC1Hcm91cCAiUmVtb3RlIERlc2t0b3AgVXNlcnMiIC1NZW1iZXIgInl1c2YyMDAwIgpOZXctSXRlbSAtUGF0aCAiQzpcVXNlcnNceXVzZjIwMDBcRGVza3RvcCIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UKTmV3LUl0ZW0gLVBhdGggIkM6XFVzZXJzXHl1c2YyMDAwXERvY3VtZW50cyIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UKTmV3LUl0ZW0gLVBhdGggIkM6XFVzZXJzXHl1c2YyMDAwXERvd25sb2FkcyIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UK"`
-          $decoded = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($b64))
-          Invoke-Expression $decoded
+          $password = "Yusf@2000#RDP"
+          
+          # Configure RDP
+          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
+          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 0 -Force
+          netsi advfirewall firewall add rule name="RDP" dir=in action=allow protocol=TCP localport=3389
+          Restart-Service -Name TermService -Force
+          
+          # Set Timezone
+          Set-TimeZone -Id "Arabic Standard Time"
+          
+          # Create User and Profile Folders
+          $secPassword = ConvertTo-SecureString -String $password -AsPlainText -Force
+          New-LocalUser -Name "yusf2000" -Password $secPassword -AccountNeverExpire
+          Add-LocalGroupMember -Group "Administrators" -Member "yusf2000"
+          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "yusf2000"
+          
+          # Create Directories
+          New-Item -Path "C:\Users\yusf2000\Desktop" -ItemType Directory -Force
+          New-Item -Path "C:\Users\yusf2000\Documents" -ItemType Directory -Force
+          New-Item -Path "C:\Users\yusf2000\Downloads" -ItemType Directory -Force
 
       - name: Sync Network
         env:
@@ -30,7 +48,6 @@ jobs:
 
       - name: Install VS Code
         run: |
-          # بەکارهێنانی دابەزێنەری فەرمی بەبێ کێشەی نێتوۆرک
           $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user"
           $installer = "$env:TEMP\VSCodeUserSetup.exe"
           
@@ -38,17 +55,18 @@ jobs:
           $webClient.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
           $webClient.DownloadFile($url, $installer)
           
-          # دامەزراندنی دەستبەجێ لە پاشبنەمادا
           Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode" -Wait
           
-          # دروستکردنی ناچارەکەی شۆرتکەت ڕاستەوخۆ بۆ ناو دیسکتۆپی یوسفی گشتی
+          # دروستکردنی شۆرتکەت بۆ دیسکتۆپی بەکارهێنەری نوێ
           $wshShell = New-Object -ComObject WScript.Shell
           $shortcutPath = "C:\Users\yusf2000\Desktop\Visual Studio Code.lnk"
           $shortcut = $wshShell.CreateShortcut($shortcutPath)
           
-          # دۆزینەوەی شوێنی فایلی سەرەکی ئەپەکە لە ناو ئەپ داتای ڕەسەن
-          $shortcut.TargetPath = "C:\Users\runneradmin\AppData\Local\Programs\Microsoft VS Code\Code.exe"
-          if (-not (Test-Path $shortcut.TargetPath)) {
+          # دۆزینەوەی شوێنی فایلی سەرەکی ئەپەکە لە ناو ئەپ داتای گشتی
+          $userPath = "C:\Users\runneradmin\AppData\Local\Programs\Microsoft VS Code\Code.exe"
+          if (Test-Path $userPath) {
+              $shortcut.TargetPath = $userPath
+          } else {
               $shortcut.TargetPath = "C:\Program Files\Microsoft VS Code\Code.exe"
           }
           $shortcut.Save()
