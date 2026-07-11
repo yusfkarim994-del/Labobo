@@ -30,10 +30,12 @@ jobs:
 
       - name: Install VS Code
         run: |
-          $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64"
-          $installer = "$env:TEMP\VSCodeSetup.exe"
+          # بەکارهێنانی وەشانی System Installer بۆ ئەوەی ڕێگەپێدانی گشتی هەبێت لەسەر دیسکتۆپ
+          $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-system"
+          $installer = "$env:TEMP\VSCodeSystemSetup.exe"
           (New-Object System.Net.WebClient).DownloadFile($url, $installer)
-          Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode" -Wait
+          # هێنانە سەر دیسکتۆپی هەموو بەکارهێنەران بە بەکارهێنانی desktopicon
+          Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode,desktopicon" -Wait
 
       - name: Post Process
         run: |
