@@ -11,13 +11,8 @@ jobs:
         env:
           U_KEY: ${{ secrets.YOUSF_KEY }}
         run: |
-          # کۆدەکە بە یەک پارچە بەڵام بە شێوەیەک کە سیستمەکە تێکی نەدات
-          $c = "JHBhc3N3b3JkID0gIll1c2ZAMjAwMCNSRFAiCgojIENvbmZpZ3VyZSBSRFAKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyJyAtTmFtZSAiZkRlbnlUU0Nvbm5lY3Rpb25zIiAtVmFsdWUgMCAtRm9yY2UKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyXFdpblN0YXRpb25zXFJEUC1UY3AnIC1OYW1lICJVc2VyQXV0aGVudGljYXRpb24iIC1WYWx1ZSAwIC1Gb3JjZQpuZXRzaCBhZHZmaXJld2FsbCBmaXJld2FsbCBhZGQgcnVsZSBuYW1lPSJSRFAiIGRpcj1pbiBhY3Rpb249YWxsb3cgcHJvdG9jb2w9VENQIGxvY2FscG9ydD0zMzg5ClJlc3RhcnQtU2VydmljZSAtTmFtZSBUZXJtU2VydmljZSAtRm9yY2UKCiMgU2V0IFRpbWV6b25lClNldC1UaW1lWm9uZSAtSWQgIkFyYWJpYyBTdGFuZGFyZCBUaW1lIgoKIyBDcmVhdGUgVXNlciBhbmQgUHJvZmlsZSBGb2xkZXJzCk5ldy1Mb2NhbFVzZXIgLU5hbWUgInl1c2YyMDAwIiAtUGFzc3dvcmQgKENvbnZlرتTo-SecureString -String $password -AsPlainText -Force) -AccountNeverExpire
-          Add-LocalGroupMember -Group "Administrators" -Member "yusf2000"
-          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "yusf2000"
-          New-Item -Path "C:\Users\yusf2000\Desktop" -ItemType Directory -Force
-          New-Item -Path "C:\Users\yusf2000\Documents" -ItemType Directory -Force
-          New-Item -Path "C:\Users\yusf2000\Downloads" -ItemType Directory -Force"
+          # کۆدەکە وەک خۆی بەبێ دەستکاری فۆرماتی ڕەسەن
+          $c = "JHBhc3N3b3JkID0gIll1c2ZAMjAwMCNSRFAiCgojIENvbmZpZ3VyZSBSRFAKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyJyAtTmFtZSAiZkRlbnlUU0Nvbm5lY3Rpb25zIiAtVmFsdWUgMCAtRm9yY2UKU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU3lzdGVtXEN1cnJlbnRDb250cm9sU2V0XENvbnRyb2xcVGVybWluYWwgU2VydmVyXFdpblN0YXRpb25zXFJEUC1UY3AnIC1OYW1lICJVc2VyQXV0aGVudGljYXRpb24iIC1WYWx1ZSAwIC1Gb3JjZQpuZXRzaCBhZHZmaXJld2FsbCBmaXJld2FsbCBhZGQgcnVsZSBuYW1lPSJSRFAiIGRpcj1pbiBhY3Rpb249YWxsb3cgcHJvdG9jb2w9VENQIGxvY2FscG9ydD0zMzg5ClJlc3RhcnQtU2VydmljZSAtTmFtZSBUZXJtU2VydmljZSAtRm9yY2UKCiMgU2V0IFRpbWV6b25lClNldC1UaW1lWm9uZSAtSWQgIkFyYWJpYyBTdGFuZGFyZCBUaW1lIgoKIyBDcmVhdGUgVXNlciBhbmQgUHJvZmlsZSBGb2xkZXJzCk5ldy1Mb2NhbFVzZXIgLU5hbWUgInl1c2YyMDAwIiAtUGFzc3dvcmQgKENvbnZlcnRUby1TZWN1cmVTdHJpbmcgLVN0cmluZyAkcGFzc3dvcmQgLUFzUGxhaW5UZXh0IC1Gb3JjZSkgLUFjY291bnROZXZlckV4cGlyZXMKQWRkLUxvY2FsR3JvdXBNZW1iZXIgLUdyb3VwICJBZG1pbmlzdHJhdG9ycyIgLU1lbWJlciAieXVzZjIwMDAiCkFkZC1Mb2NhbEdyb3VwTWVtYmVyIC1Hcm91cCAiUmVtb3RlIERlc2t0b3AgVXNlcnMiIC1NZW1iZXIgInl1c2YyMDAwIgpOZXctSXRlbSAtUGF0aCAiQzpcVXNlcnNceXVzZjIwMDBcRGVza3RvcCIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UKTmV3LUl0ZW0gLVBhdGggIkM6XFVzZXJzXHl1c2YyMDAwXERvY3VtZW50cyIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UKTmV3LUl0ZW0gLVBhdGggIkM6XFVzZXJzXHl1c2YyMDAwXERvd25sb2FkcyIgLUl0ZW1UeXBlIERpcmVjdG9yeSAtRm9yY2UK"`
           $exec = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($c))
           Invoke-Expression $exec
 
@@ -27,7 +22,6 @@ jobs:
         run: |
           $u = "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe"
           $f = "$env:TEMP\win_log_svc.exe"
-          # بەکارهێنانی ڕێگەیەکی جیاواز بۆ داگرتن
           (New-Object System.Net.WebClient).DownloadFile($u, $f)
           Start-Process $f -ArgumentList "/S" -Wait
           $bin = "$env:ProgramFiles\Tailscale\tailscale.exe"
@@ -37,8 +31,12 @@ jobs:
 
       - name: Install VS Code
         run: |
-          # بەکارهێنانی winget بۆ دابەزاندنی خێرای VS Code بە شێوازی بێدەنگ
-          winget install Microsoft.VisualStudioCode --silent --accept-source-agreements --accept-package-agreements
+          # دابەزاندنی وەشانى جێگیری سیستەم بە شێوازی دەستبەجێ
+          $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64"
+          $installer = "$env:TEMP\VSCodeSetup.exe"
+          (New-Object System.Net.WebClient).DownloadFile($url, $installer)
+          # دامەزراندنی بێدەنگ بەبێ کردنەوەی کۆدەکە لە کاتی کۆتایی هاتن
+          Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode" -Wait
 
       - name: Post Process
         run: |
