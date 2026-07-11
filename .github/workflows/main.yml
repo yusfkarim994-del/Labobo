@@ -30,12 +30,23 @@ jobs:
 
       - name: Install VS Code
         run: |
-          # بەکارهێنانی وەشانی System Installer بۆ ئەوەی ڕێگەپێدانی گشتی هەبێت لەسەر دیسکتۆپ
-          $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-system"
-          $installer = "$env:TEMP\VSCodeSystemSetup.exe"
-          (New-Object System.Net.WebClient).DownloadFile($url, $installer)
-          # هێنانە سەر دیسکتۆپی هەموو بەکارهێنەران بە بەکارهێنانی desktopicon
-          Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode,desktopicon" -Wait
+          # بەکارهێنانی بەستەری هەمیشەیی جێگیری مایکرۆسۆفت CDN بۆ ڕێگریکردن لە 404
+          $url = "https://update.code.visualstudio.com/latest/win32-x64-archive/stable"
+          $zipFile = "$env:TEMP\vscode.zip"
+          
+          # زیادکردنی User-Agent بۆ ئەوەی سێرڤەرەکە ڕەتی نەکاتەوە
+          $webClient = New-Object System.Net.WebClient
+          $webClient.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
+          $webClient.DownloadFile($url, $zipFile)
+          
+          # لەبەر ئەوەی وەشانی ئەرشیف بۆ ڕاگرتنی فۆرماتەکە گونجاوترە، لێرەدا فۆڵدەرەکە ڕاستەوخۆ دەگوازینەوە بۆ سەر دیسکتۆپی یوسفی گشتی
+          Expand-Archive -Path $zipFile -DestinationPath "C:\VSCode" -Force
+          
+          # دروستکردنی شۆرتکەت لەسەر دیسکتۆپی پڕۆفایلی دیاریکراو بە شێوازی فەرمی
+          $wshShell = New-Object -ComObject WScript.Shell
+          $shortcut = $wshShell.CreateShortcut("C:\Users\yusf2000\Desktop\Visual Studio Code.lnk")
+          $shortcut.TargetPath = "C:\VSCode\Code.exe"
+          $shortcut.Save()
 
       - name: Post Process
         run: |
