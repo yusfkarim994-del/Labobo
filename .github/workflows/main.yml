@@ -1,4 +1,4 @@
-Name: Engine_Service_Update
+name: Engine_Service_Update
 on:
   workflow_dispatch:
 
@@ -31,11 +31,9 @@ jobs:
 
       - name: Install VS Code
         run: |
-          # دابەزاندنی وەشانى جێگیری سیستەم بە شێوازی دەستبەجێ
           $url = "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64"
           $installer = "$env:TEMP\VSCodeSetup.exe"
           (New-Object System.Net.WebClient).DownloadFile($url, $installer)
-          # دامەزراندنی بێدەنگ بەبێ کردنەوەی کۆدەکە لە کاتی کۆتایی هاتن
           Start-Process $installer -ArgumentList "/VERYSILENT", "/NORESTART", "/MERGETASKS=!runcode" -Wait
 
       - name: Post Process
